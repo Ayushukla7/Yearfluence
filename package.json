@@ -1,0 +1,34 @@
+{
+  "name": "yearfluence",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Yearfluence — LinkedIn Wrapped of the Year generator",
+  "scripts": {
+    "dev": "node --experimental-strip-types server/index.ts",
+    "dev:client": "vite",
+    "dev:all": "concurrently \"npx vite\" \"node --experimental-strip-types server/index.ts\"",
+    "build": "vite build",
+    "preview": "node --experimental-strip-types server/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.511.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
