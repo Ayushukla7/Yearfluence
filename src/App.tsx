@@ -3,8 +3,6 @@ import {
   ArrowRight,
   FileArchive,
   HelpCircle,
-  Pause,
-  Play,
   Sparkles,
   Upload,
 } from 'lucide-react';
@@ -13,10 +11,7 @@ import { CustomizeDialog } from './components/CustomizeDialog.tsx';
 import { HowItWorksDialog } from './components/HowItWorksDialog.tsx';
 import {
   BangersCard,
-  LetterCard,
-  RoastCard,
   RpgPersonaCard,
-  TimelineCard,
   WritingAgeCard,
 } from './components/WrappedCards.tsx';
 import { WrappedDeck } from './components/WrappedDeck.tsx';
@@ -40,11 +35,6 @@ export function App() {
   const [fieldError, setFieldError] = useState('');
   const [loading, setLoading] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [marqueeRunning, setMarqueeRunning] = useState(() =>
-    typeof window !== 'undefined'
-      ? !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : true
-  );
 
   const [wrappedData, setWrappedData] = useState<LinkedInWrappedData | null>(null);
   const [customizeOpen, setCustomizeOpen] = useState(false);
@@ -71,7 +61,7 @@ export function App() {
   useEffect(() => {
     document.title = wrappedData
       ? `@${wrappedData.handle} ${wrappedData.year} LinkedIn Wrapped | Yearfluence`
-      : 'Yearfluence — Get Your 2026 LinkedIn Wrapped';
+      : 'Yearfluence — Your 2026 LinkedIn Wrapped';
   }, [wrappedData]);
 
   const transitionToView = useCallback((updateFn: () => void, targetFocusId: string) => {
@@ -205,15 +195,6 @@ export function App() {
     transitionToView(() => setWrappedData(null), 'landing-heading');
   };
 
-  const marqueeCards = [
-    <BangersCard key="m1" data={showcaseSample} />,
-    <RoastCard key="m2" data={showcaseSample} />,
-    <RpgPersonaCard key="m3" data={showcaseSample} />,
-    <LetterCard key="m4" data={showcaseSample} />,
-    <WritingAgeCard key="m5" data={showcaseSample} />,
-    <TimelineCard key="m6" data={showcaseSample} />,
-  ];
-
   return (
     <>
       <a href="#main-content" className="skip-link visually-hidden">
@@ -239,7 +220,7 @@ export function App() {
           <div className="header-actions">
             <button type="button" className="ghost-btn" onClick={() => setHowOpen(true)}>
               <HelpCircle size={15} aria-hidden="true" />
-              Real Data Guide
+              How real data works
             </button>
           </div>
         </div>
@@ -261,19 +242,20 @@ export function App() {
           <div className="landing-wrap">
             <section className="hero-center" aria-labelledby="landing-heading">
               <div className="pill-row">
-                <span className="status-pill yellow">
-                  <Sparkles size={13} aria-hidden="true" /> Interactive LinkedIn Wrapped
+                <span className="status-pill blue">
+                  <Sparkles size={13} aria-hidden="true" /> 2026 LinkedIn Year in Review
                 </span>
-                <span className="status-pill amber">100% Free &amp; Private</span>
+                <span className="status-pill neutral">Free &amp; Privacy-First</span>
               </div>
 
-              <h1 id="landing-heading" tabIndex={-1} className="hero-h1 pixel-title pixel-gradient">
-                GET YOUR 2026 LINKEDIN WRAPPED
+              <h1 id="landing-heading" tabIndex={-1} className="hero-h1">
+                Your 2026 LinkedIn, <span className="accent-text">Wrapped.</span>
               </h1>
 
               <p className="hero-sub">
-                Discover your top bangers, posting heatmap, writing age, and LinkedIn RPG persona.
-                Paste your ID, drop your Profile PDF / ZIP export, or paste your real posts.
+                Paste your LinkedIn ID, upload your Profile PDF or Data Export, or paste your
+                recent posts to unpack your top highlights, activity heatmap, writing style, and
+                shareable summary poster.
               </p>
 
               <div className="mode-tabs" role="tablist" aria-label="Choose LinkedIn data source">
@@ -346,7 +328,7 @@ export function App() {
                       required
                     />
                     <button type="submit" className="primary-cta" disabled={loading}>
-                      {loading ? 'Unwrapping...' : 'Get yours (Free)'}
+                      {loading ? 'Generating...' : 'Create Wrapped'}
                       <ArrowRight size={16} aria-hidden="true" />
                     </button>
                   </div>
@@ -377,14 +359,14 @@ export function App() {
                       void handleFilesSelected(e.dataTransfer.files);
                     }}
                   >
-                    <Upload size={24} color="#f4f423" aria-hidden="true" />
-                    <strong style={{ fontSize: '0.95rem' }}>
+                    <Upload size={22} color="#0a66c2" aria-hidden="true" />
+                    <strong style={{ fontSize: '0.94rem', color: '#0f172a' }}>
                       {loading
                         ? 'Parsing your LinkedIn file...'
                         : 'Drop LinkedIn Profile PDF ("Save to PDF") or Data Export (.zip / .csv)'}
                     </strong>
                     <span className="field-hint">
-                      Parsed 100% locally in your browser — extracts real name, headline, skills,
+                      Parsed locally in your browser — extracts real name, headline, skills,
                       connections, and posts.
                     </span>
                   </label>
@@ -392,7 +374,7 @@ export function App() {
               )}
 
               {mode === 'paste' && (
-                <form onSubmit={handlePasteSubmit} className="input-shell" style={{ textAlign: 'left' }}>
+                <form onSubmit={handlePasteSubmit} className="input-shell" style={{ textAlign: 'left', padding: '1rem' }}>
                   <div className="dialog-grid">
                     <div className="field-stack">
                       <label htmlFor="paste-name" className="field-label">
@@ -429,7 +411,7 @@ export function App() {
                     <textarea
                       id="paste-posts-box"
                       className="paste-area"
-                      placeholder="Paste your actual LinkedIn posts here to compute your real Top Bangers, Writing Age, Themes, and Letter..."
+                      placeholder="Paste your actual LinkedIn posts here to compute your real Top Highlights, Writing Age, Themes, and Summary..."
                       value={pastePosts}
                       onChange={(e) => setPastePosts(e.target.value)}
                       required
@@ -469,111 +451,91 @@ export function App() {
               </div>
             </section>
 
-            {/* Cleve-Inspired Auto-Scrolling Card Marquee */}
-            <section className="marquee-section" aria-label="Wrapped card previews">
-              <div className="marquee-controls">
-                <button
-                  type="button"
-                  className="ghost-btn"
-                  style={{ minHeight: 34, padding: '0.25rem 0.75rem', fontSize: '0.76rem' }}
-                  onClick={() => setMarqueeRunning((r) => !r)}
-                >
-                  {marqueeRunning ? (
-                    <>
-                      <Pause size={13} aria-hidden="true" /> Pause cards
-                    </>
-                  ) : (
-                    <>
-                      <Play size={13} aria-hidden="true" /> Play cards
-                    </>
-                  )}
-                </button>
+            {/* Clean 3-Card Preview Showcase */}
+            <section className="preview-showcase" aria-labelledby="preview-title">
+              <div className="showcase-header">
+                <h2 id="preview-title">Sample 2026 LinkedIn Wrapped Cards</h2>
+                <span className="field-hint">7 cards generated · Download as 1080×1620 PNG</span>
               </div>
 
-              <div className="marquee-viewport">
-                <div className={`marquee-track ${marqueeRunning ? 'running' : ''}`}>
-                  {marqueeCards}
-                  <div style={{ display: 'contents' }} aria-hidden="true">
-                    {marqueeCards}
-                  </div>
-                </div>
+              <div className="cards-preview-grid" style={{ justifyItems: 'center' }}>
+                <RpgPersonaCard data={showcaseSample} />
+                <BangersCard data={showcaseSample} />
+                <WritingAgeCard data={showcaseSample} />
               </div>
             </section>
 
-            {/* 3-Step Explainer */}
-            <section className="section-glass" aria-labelledby="how-title">
-              <div style={{ textAlign: 'center', maxWidth: 680, marginInline: 'auto' }}>
-                <span className="status-pill amber">&lt; 2 MINUTES</span>
-                <h2 id="how-title" className="pixel-title pixel-gradient" style={{ fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', margin: '0.75rem 0 0.5rem' }}>
-                  YOUR PERSONALISED LINKEDIN YEAR WRAPPED
-                </h2>
-                <p className="hero-sub" style={{ marginBottom: 0 }}>
-                  Turn your profile, official PDF/ZIP export, or real posts into 7 shareable
-                  LinkedIn Wrapped cards.
-                </p>
-              </div>
+            {/* Clean 3-Step Explainer */}
+            <section className="section-panel" aria-labelledby="how-title">
+              <span className="status-pill blue">Simple 3-Step Flow</span>
+              <h2 id="how-title" style={{ margin: '0.65rem 0 0.25rem', fontSize: '1.5rem', fontWeight: 800 }}>
+                How Yearfluence works
+              </h2>
+              <p className="field-hint" style={{ margin: 0 }}>
+                Designed specifically for LinkedIn — no password or risky browser extension required.
+              </p>
 
               <div className="steps-grid">
                 <article className="step-card">
-                  <span className="status-pill yellow">01</span>
-                  <h3>LINK</h3>
+                  <span className="status-pill neutral">Step 1</span>
+                  <h3>Link or Upload</h3>
                   <p>
-                    Paste any LinkedIn profile ID or URL, or upload your official &quot;Save to
-                    PDF&quot; profile or LinkedIn ZIP archive.
+                    Paste your LinkedIn ID/URL, drop your official Profile PDF (&quot;Save to
+                    PDF&quot;), or upload your LinkedIn ZIP export.
                   </p>
                 </article>
 
                 <article className="step-card">
-                  <span className="status-pill yellow">02</span>
-                  <h3>ANALYZE</h3>
+                  <span className="status-pill neutral">Step 2</span>
+                  <h3>Analyze Your Year</h3>
                   <p>
-                    Yearfluence builds your posting heatmap, top 3 bangers, RPG stats, writing age,
-                    and 12-month timeline.
+                    We map your posting heatmap, top 3 standout posts, writing age, 12-month
+                    timeline, and network orbit.
                   </p>
                 </article>
 
                 <article className="step-card">
-                  <span className="status-pill yellow">03</span>
-                  <h3>SHARE</h3>
+                  <span className="status-pill neutral">Step 3</span>
+                  <h3>Export &amp; Share</h3>
                   <p>
-                    Browse in Story Mode or All-Cards Grid, export a 1080×1620 PNG poster, and post
-                    your Wrapped straight to LinkedIn.
+                    Browse in Grid or Story Mode, adjust any stat if needed, and download a crisp
+                    PNG poster for your feed.
                   </p>
                 </article>
               </div>
             </section>
 
-            {/* FAQ */}
-            <section className="section-glass" aria-labelledby="faq-title">
-              <h2 id="faq-title" className="pixel-title" style={{ fontSize: '2.2rem', margin: 0 }}>
-                MORE DETAILS &amp; FAQ&apos;S
+            {/* Clean FAQ */}
+            <section className="section-panel" aria-labelledby="faq-title">
+              <h2 id="faq-title" style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800 }}>
+                Frequently Asked Questions
               </h2>
 
               <div className="faq-list">
                 <details className="faq-item" open>
-                  <summary>How do I get 100% real data instead of a preview?</summary>
+                  <summary>How do I load 100% real data for my LinkedIn ID?</summary>
                   <p className="faq-answer">
-                    Use the <strong>Profile PDF / ZIP Export</strong> tab (upload your LinkedIn
-                    Profile &quot;More → Save to PDF&quot; or your official LinkedIn data export
-                    ZIP), use the <strong>Paste Real Posts</strong> tab, or configure{' '}
-                    <code>RAPIDAPI_KEY</code> / <code>PROXYCURL_API_KEY</code> in <code>.env</code>.
+                    Switch to <strong>Profile PDF / ZIP Export</strong> (upload your LinkedIn
+                    &quot;More → Save to PDF&quot; or official LinkedIn data export ZIP), use{' '}
+                    <strong>Paste Real Posts</strong>, or configure <code>RAPIDAPI_KEY</code> /{' '}
+                    <code>PROXYCURL_API_KEY</code> in <code>.env</code>.
                   </p>
                 </details>
 
                 <details className="faq-item">
-                  <summary>Do I need to give my LinkedIn password?</summary>
+                  <summary>Is my LinkedIn data kept private?</summary>
                   <p className="faq-answer">
-                    Never. Everything in Yearfluence works without your LinkedIn login credentials,
-                    and uploaded PDFs/CSVs are parsed locally inside your browser.
+                    Yes. Uploaded Profile PDFs and LinkedIn CSV/ZIP archives are parsed locally
+                    inside your browser and never require your LinkedIn password.
                   </p>
                 </details>
 
                 <details className="faq-item">
-                  <summary>What cards are included in Yearfluence?</summary>
+                  <summary>What cards are included in every Wrapped?</summary>
                   <p className="faq-answer">
-                    Every Wrapped generates 7 distinct cards: RPG Trading-Card Persona, Top 3
-                    Bangers + Heatmap, Archetype Roast, Writing Age, 12-Month Timeline, Network
-                    Gravity, and a personalized Year-End Letter.
+                    You get 7 cards: Persona Summary, Top Posts &amp; Heatmap, Writing Age, Posting
+                    Rhythm, 2026 Month-by-Month Timeline, Network Orbit, and a Year-End Note, plus
+                    a downloadable 1080×1620 PNG card.
                   </p>
                 </details>
               </div>

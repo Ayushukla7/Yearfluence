@@ -59,163 +59,151 @@ function roundRect(
 
 export function downloadWrappedPosterPng(data: LinkedInWrappedData): void {
   const width = 1080;
-  const height = 1620; // crisp 2:3 ratio matching Cleve-style LinkedIn cards
+  const height = 1620;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  // Warm espresso -> amber gradient
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-  bgGrad.addColorStop(0, '#3a0d00');
-  bgGrad.addColorStop(0.55, '#8e3b00');
-  bgGrad.addColorStop(1, '#cf6200');
-  ctx.fillStyle = bgGrad;
+  // Crisp light-slate backdrop with cobalt header panel
+  ctx.fillStyle = '#F8FAFC';
   ctx.fillRect(0, 0, width, height);
 
-  // Outer gold frame
-  ctx.strokeStyle = 'rgba(244, 244, 35, 0.72)';
-  ctx.lineWidth = 4;
-  roundRect(ctx, 46, 46, width - 92, height - 150, 34);
-  ctx.stroke();
+  // Top LinkedIn Cobalt Hero Header Card
+  const heroGrad = ctx.createLinearGradient(56, 56, width - 56, 610);
+  heroGrad.addColorStop(0, '#0A66C2');
+  heroGrad.addColorStop(1, '#073B76');
+  ctx.fillStyle = heroGrad;
+  roundRect(ctx, 56, 56, width - 112, 540, 36);
+  ctx.fill();
 
-  // Header metadata
-  ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  ctx.font = '700 28px "M PLUS 1 Code", monospace';
-  ctx.fillText('YEARFLUENCE', 88, 114);
-  ctx.textAlign = 'right';
-  ctx.fillText(`${data.year}`, width - 88, 114);
-  ctx.textAlign = 'center';
+  ctx.fillStyle = '#93C5FD';
+  ctx.font = '700 26px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(`YEARFLUENCE · ${data.year} LINKEDIN WRAPPED`, 104, 126);
 
-  // RPG / Archetype Hero Title
-  const titleGrad = ctx.createLinearGradient(0, 140, 0, 240);
-  titleGrad.addColorStop(0, '#F4F423');
-  titleGrad.addColorStop(1, '#FF9A06');
-  ctx.fillStyle = titleGrad;
-  ctx.font = '400 94px "Jersey 20", Impact, sans-serif';
-  ctx.fillText(data.rpgCard.title, width / 2, 224);
-
-  // Hexagonal Avatar
-  const cx = width / 2;
-  const cy = 380;
-  const rad = 112;
+  // Avatar Circle
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
   ctx.beginPath();
-  for (let i = 0; i < 6; i++) {
-    const angle = (Math.PI / 3) * i;
-    const px = cx + rad * Math.cos(angle);
-    const py = cy + rad * Math.sin(angle);
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.closePath();
-  ctx.fillStyle = '#F4F423';
+  ctx.arc(174, 246, 70, 0, Math.PI * 2);
   ctx.fill();
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = '#1D0800';
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = 'rgba(255,255,255,0.5)';
   ctx.stroke();
 
-  ctx.fillStyle = '#1D0800';
-  ctx.font = '400 84px "Jersey 20", Impact, sans-serif';
-  ctx.fillText(data.avatarInitials, cx, cy + 28);
-
-  // Yellow nameplate banner
-  ctx.fillStyle = '#F4F423';
-  roundRect(ctx, cx - 230, cy + 84, 460, 56, 10);
-  ctx.fill();
-  ctx.fillStyle = '#000000';
-  ctx.font = '700 30px "M PLUS 1 Code", monospace';
-  ctx.fillText(data.displayName, cx, cy + 122);
-
-  // Handle & Headline
-  ctx.fillStyle = 'rgba(255,255,255,0.88)';
-  ctx.font = '500 24px "M PLUS 1 Code", monospace';
-  const headlineLines = wrapLines(ctx, data.headline, 860, 2);
-  headlineLines.forEach((line, i) => ctx.fillText(line, cx, 578 + i * 34));
-
-  // RPG Attributes + Writing Age strip
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 46px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(data.avatarInitials, 174, 262);
   ctx.textAlign = 'left';
-  ctx.fillStyle = 'rgba(0,0,0,0.38)';
-  roundRect(ctx, 88, 660, width - 176, 260, 24);
-  ctx.fill();
 
-  data.rpgCard.attributes.forEach((attr, idx) => {
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
-    const ax = 128 + col * 430;
-    const ay = 725 + row * 72;
-    ctx.fillStyle = 'rgba(255,255,255,0.86)';
-    ctx.font = '600 26px "M PLUS 1 Code", monospace';
-    ctx.fillText(`${attr.label}:`, ax, ay);
-    ctx.fillStyle = '#F4F423';
-    ctx.fillText(`${'★'.repeat(attr.score)}${'☆'.repeat(5 - attr.score)}`, ax + 215, ay);
+  // Name & Archetype
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 50px "Plus Jakarta Sans", system-ui, sans-serif';
+  const nameLines = wrapLines(ctx, data.displayName, 690, 1);
+  ctx.fillText(nameLines[0] ?? data.displayName, 276, 236);
+
+  ctx.fillStyle = '#DBEAFE';
+  ctx.font = '600 28px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(`@${data.handle} · ${data.archetype.title}`, 276, 282);
+
+  // Headline
+  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.font = '500 26px "Plus Jakarta Sans", system-ui, sans-serif';
+  const headlineLines = wrapLines(ctx, data.headline, 870, 2);
+  headlineLines.forEach((line, idx) => ctx.fillText(line, 104, 375 + idx * 38));
+
+  // Bottom row inside hero card
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  roundRect(ctx, 104, 476, 872, 82, 20);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(`Peak Cadence: ${data.rhythm.personaLabel}`, 136, 526);
+
+  // 3 KPI Cards
+  const kpis = [
+    { val: formatCompact(data.content.totalImpressions), lbl: 'Impressions' },
+    { val: `+${data.network.connectionsAdded}`, lbl: 'Connections Added' },
+    { val: `${data.writingAge.age}`, lbl: 'Writing Age' },
+  ];
+
+  kpis.forEach((k, idx) => {
+    const bx = 56 + idx * 332;
+    const by = 632;
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, bx, by, 304, 200, 28);
+    ctx.fill();
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#0A66C2';
+    ctx.font = '800 58px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(k.val, bx + 28, by + 104);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(k.lbl, bx + 28, by + 152);
   });
 
-  // Mini 26-week Heatmap
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
-  roundRect(ctx, 88, 950, width - 176, 220, 22);
+  // Heatmap Panel
+  ctx.fillStyle = '#FFFFFF';
+  roundRect(ctx, 56, 868, width - 112, 270, 28);
   ctx.fill();
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.stroke();
+
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(`2026 Posting Activity · ${data.content.postsPublished} Posts`, 96, 922);
 
   const cols = 26;
   const rows = 7;
-  const cellSize = 24;
-  const gap = 8;
-  const startX = 122;
-  const startY = 980;
+  const cellW = 28;
+  const gap = 6;
   for (let w = 0; w < cols; w++) {
     const week = data.rhythm.heatmapWeeks[w * 2] ?? [];
     for (let d = 0; d < rows; d++) {
       const val = week[d] ?? 0;
       ctx.fillStyle =
         val === 4
-          ? '#F4F423'
+          ? '#0A66C2'
           : val === 3
-            ? '#FF9A06'
+            ? '#2563EB'
             : val === 2
-              ? '#C25909'
+              ? '#60A5FA'
               : val === 1
-                ? '#7C3B0A'
-                : 'rgba(255,255,255,0.1)';
-      roundRect(ctx, startX + w * (cellSize + gap), startY + d * 24, cellSize, 18, 4);
+                ? '#BFDBFE'
+                : '#E2E8F0';
+      roundRect(ctx, 96 + w * (cellW + gap), 954 + d * 22, cellW, 16, 4);
       ctx.fill();
     }
   }
 
-  // 3 Yellow-bordered KPI Boxes
-  const kpis = [
-    { val: formatCompact(data.content.totalReactions), lbl: 'reactions' },
-    { val: `${data.content.postsPublished}`, lbl: 'posts' },
-    { val: `${data.writingAge.age}`, lbl: 'writing age' },
-  ];
+  // Standout Post Panel
+  ctx.fillStyle = '#FFFFFF';
+  roundRect(ctx, 56, 1174, width - 112, 320, 28);
+  ctx.fill();
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.stroke();
 
-  kpis.forEach((k, idx) => {
-    const bx = 88 + idx * 308;
-    const by = 1210;
-    ctx.fillStyle = 'rgba(0,0,0,0.34)';
-    roundRect(ctx, bx, by, 286, 195, 22);
-    ctx.fill();
-    ctx.strokeStyle = '#F4F423';
-    ctx.lineWidth = 3;
-    ctx.stroke();
+  ctx.fillStyle = '#0A66C2';
+  ctx.font = '700 22px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText('TOP POST HIGHLIGHT', 96, 1228);
 
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '400 84px "Jersey 20", Impact, sans-serif';
-    ctx.fillText(k.val, bx + 143, by + 114);
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '600 27px "Plus Jakarta Sans", system-ui, sans-serif';
+  const postLines = wrapLines(ctx, `"${data.content.topPost.excerpt}"`, 888, 4);
+  postLines.forEach((line, idx) => ctx.fillText(line, 96, 1280 + idx * 42));
 
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = '600 24px "M PLUS 1 Code", monospace';
-    ctx.fillText(k.lbl, bx + 143, by + 162);
-  });
-
-  // Bottom watermark
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#F4F423';
-  ctx.font = '700 26px "M PLUS 1 Code", monospace';
-  ctx.fillText(`@${data.handle} · ${data.archetype.title}`, 54, height - 48);
+  // Footer
+  ctx.fillStyle = '#64748B';
+  ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(`Top ${data.network.topConnectorPercentile}% Connector`, 56, 1554);
   ctx.textAlign = 'right';
-  ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  ctx.fillText('yearfluence.app', width - 54, height - 48);
+  ctx.fillText('yearfluence.app', width - 56, 1554);
+  ctx.textAlign = 'left';
 
   const link = document.createElement('a');
   link.download = `yearfluence-${data.handle}-${data.year}.png`;

@@ -47,45 +47,45 @@ export function HowItWorksDialog({ open, onClose }: HowItWorksDialogProps) {
         </div>
 
         <section>
-          <h2 style={{ fontSize: '0.96rem', margin: '0 0 0.3rem', color: '#f4f423' }}>
+          <h2 style={{ fontSize: '0.96rem', margin: '0 0 0.3rem', color: '#0a66c2' }}>
             Why does LinkedIn block direct scraping?
           </h2>
           <p className="field-hint" style={{ margin: 0 }}>
-            LinkedIn returns HTTP 429 / Authwall to unauthenticated server requests. So when you
-            paste only an ID without an API key, Yearfluence shows an honest preview—and gives you
-            3 instant ways to load 100% real data:
+            LinkedIn returns HTTP 429 / Authwall to unauthenticated server requests. When you enter
+            only an ID without an API key, Yearfluence shows an honest preview—and offers 3 fast
+            ways to load 100% real data:
           </p>
         </section>
 
         <section>
-          <h2 style={{ fontSize: '0.96rem', margin: '0 0 0.3rem', color: '#f4f423' }}>
+          <h2 style={{ fontSize: '0.96rem', margin: '0 0 0.3rem', color: '#0a66c2' }}>
             1. Profile PDF (10 Seconds)
           </h2>
           <p className="field-hint" style={{ margin: 0 }}>
-            Open any LinkedIn profile → click <strong>More → Save to PDF</strong> → upload that PDF
-            here. Yearfluence parses your real name, headline, location, summary, and skills locally.
+            Open any LinkedIn profile → click <strong>More → Save to PDF</strong> → upload it here.
+            Yearfluence reads your real name, headline, location, summary, and skills locally.
           </p>
         </section>
 
         <section>
-          <h2 style={{ fontSize: '0.96rem', margin: '0 0 0.3rem', color: '#f4f423' }}>
+          <h2 style={{ fontSize: '0.96rem', margin: '0 0 0.3rem', color: '#0a66c2' }}>
             2. LinkedIn Data Export (ZIP / CSV)
           </h2>
           <p className="field-hint" style={{ margin: 0 }}>
-            Settings &amp; Privacy → Data privacy → Get a copy of your data. Drop the ZIP or CSVs
+            Settings &amp; Privacy → Data privacy → Get a copy of your data. Upload the ZIP or CSVs
             (<code>Connections.csv</code>, <code>Shares.csv</code>, <code>Profile.csv</code>) for
-            verified metrics, heatmap, and top bangers.
+            verified metrics, activity heatmap, and top posts.
           </p>
         </section>
 
         <section>
-          <h2 style={{ fontSize: '0.96rem', margin: '0 0 0.3rem', color: '#f4f423' }}>
+          <h2 style={{ fontSize: '0.96rem', margin: '0 0 0.3rem', color: '#0a66c2' }}>
             3. Paste Recent Posts or Configure .env API Key
           </h2>
           <p className="field-hint" style={{ margin: 0 }}>
-            Paste 2–10 of your real LinkedIn posts in the <strong>Paste Posts</strong> tab to
-            compute your true Writing Age, Top Bangers, and Themes—or add <code>RAPIDAPI_KEY</code>{' '}
-            / <code>PROXYCURL_API_KEY</code> in <code>.env</code>.
+            Paste 2–10 of your real LinkedIn posts in the <strong>Paste Real Posts</strong> tab to
+            compute your true Writing Age, Top Posts, and Themes—or set <code>RAPIDAPI_KEY</code> /{' '}
+            <code>PROXYCURL_API_KEY</code> in <code>.env</code>.
           </p>
         </section>
 

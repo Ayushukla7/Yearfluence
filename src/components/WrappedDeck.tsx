@@ -32,13 +32,13 @@ interface WrappedDeckProps {
 }
 
 const SLIDE_NAMES = [
-  'RPG Persona',
-  'Top Bangers',
-  'Archetype Roast',
+  'Persona Summary',
+  'Top Posts & Heatmap',
   'Writing Age',
+  'Posting Rhythm',
   '2026 Timeline',
-  'Network Gravity',
-  'Personal Letter',
+  'Network Orbit',
+  'Year-End Note',
 ];
 const AUTO_ADVANCE_MS = 6500;
 
@@ -91,7 +91,7 @@ export function WrappedDeck({
 
   const handleShareToLinkedIn = () => {
     const summary = encodeURIComponent(
-      `My ${data.year} LinkedIn Wrapped by Yearfluence: ${data.rpgCard.title} · ${data.content.postsPublished} posts · Writing Age ${data.writingAge.age}.`
+      `My ${data.year} LinkedIn Wrapped by Yearfluence: ${data.archetype.title} · ${data.content.postsPublished} posts · Writing Age ${data.writingAge.age}.`
     );
     const url = encodeURIComponent(`${window.location.origin}/?id=${data.handle}`);
     window.open(
@@ -102,10 +102,10 @@ export function WrappedDeck({
   };
 
   const slides = [
-    <RpgPersonaCard key="rpg" data={data} />,
+    <RpgPersonaCard key="persona" data={data} />,
     <BangersCard key="bangers" data={data} />,
-    <RoastCard key="roast" data={data} />,
     <WritingAgeCard key="age" data={data} />,
+    <RoastCard key="rhythm" data={data} />,
     <TimelineCard key="timeline" data={data} />,
     <NetworkCard key="network" data={data} />,
     <LetterCard key="letter" data={data} />,
@@ -117,10 +117,10 @@ export function WrappedDeck({
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button type="button" className="ghost-btn" onClick={onBackHome}>
             <ArrowLeft size={16} aria-hidden="true" />
-            New ID
+            New LinkedIn ID
           </button>
-          <h1 id="deck-heading" tabIndex={-1} className="results-h1 pixel-gradient">
-            @{data.handle} · {data.year} WRAPPED
+          <h1 id="deck-heading" tabIndex={-1} className="results-h1">
+            @{data.handle} · {data.year} Wrapped
           </h1>
         </div>
 
@@ -147,7 +147,7 @@ export function WrappedDeck({
           <button
             type="button"
             className="primary-cta"
-            style={{ minHeight: 42, padding: '0.45rem 1rem' }}
+            style={{ minHeight: 40, padding: '0.45rem 1rem' }}
             onClick={() => {
               downloadWrappedPosterPng(data);
               onNotify('Downloaded 1080×1620 Wrapped PNG!');
@@ -175,7 +175,7 @@ export function WrappedDeck({
           <span>{data.sourceNote}</span>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
           <button type="button" className="sample-chip" onClick={handleCopyShareLink}>
             <Share2 size={13} style={{ verticalAlign: 'text-bottom', marginRight: 4 }} aria-hidden="true" />
             Copy Link
@@ -220,14 +220,14 @@ export function WrappedDeck({
                 })}
               </div>
 
-              <div className="story-controls-row" style={{ marginTop: '0.6rem' }}>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#f4f423' }}>
+              <div className="story-controls-row" style={{ marginTop: '0.65rem' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0a66c2' }}>
                   {SLIDE_NAMES[slideIndex]}
                 </span>
                 <button
                   type="button"
                   className="ghost-btn"
-                  style={{ minHeight: 34, padding: '0.25rem 0.65rem', fontSize: '0.75rem' }}
+                  style={{ minHeight: 34, padding: '0.25rem 0.65rem', fontSize: '0.76rem' }}
                   onClick={() => setIsPaused((p) => !p)}
                 >
                   {isPaused ? (
@@ -257,7 +257,7 @@ export function WrappedDeck({
               <button
                 type="button"
                 className="primary-cta"
-                style={{ minHeight: 40, padding: '0.4rem 1rem', fontSize: '0.82rem' }}
+                style={{ minHeight: 40, padding: '0.4rem 1rem', fontSize: '0.84rem' }}
                 onClick={() =>
                   setSlideIndex((i) => (i >= SLIDE_NAMES.length - 1 ? 0 : i + 1))
                 }
